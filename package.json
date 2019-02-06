@@ -131,13 +131,13 @@
     "chalk": "^2.3.1"
   },
   "scripts": {
-    "build": "npm run frontend_build && npm run server_build",
-    "dev": "cross-env NODE_ENV=development babel-node ./webpack_config/devServer.js",
+    "build": "node init && npm run frontend_build && npm run server_build",
+    "dev": "node init && cross-env NODE_ENV=development babel-node ./webpack_config/devServer.js",
     "server_build": "cross-env NODE_ENV=production webpack --config webpack_config/server/webpack.prod.babel.js",
     "frontend_build": "cross-env NODE_ENV=production webpack --config webpack_config/client/webpack.prod.babel.js",
     "test": "cross-env NODE_ENV=test jest --config=jest_config/jest.config.json --coverage --forceExit || true",
     "snapshot_update": "cross-env NODE_ENV=test jest --config=jest_config/jest.config.json --coverage --updateSnapshot",
-    "start": "node ./dist/server",
+    "start": "node init && node ./dist/server",
     "lint:styles": "stylelint ./src/common/**/*.scss -s scss --config ./.stylelintrc --fix",
     "lint:scripts": "eslint -c ./.eslintrc.json ./src ./webpack_config --ignore-pattern dist",
     "flow": "flow",
